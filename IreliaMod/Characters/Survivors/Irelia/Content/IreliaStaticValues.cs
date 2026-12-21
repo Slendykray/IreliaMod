@@ -13,6 +13,7 @@ namespace IreliaMod.Survivors.Irelia
         public const float dashDamageCoefficient = 3f;
 
         public const float shieldDamageCoefficient = 10f;
+        public const float shieldAltDamageCoefficient = 15f;
 
         public const float edgeDamageCoefficient = 5f;
 

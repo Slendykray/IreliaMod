@@ -78,6 +78,10 @@ namespace IreliaMod.Survivors.Irelia
             #region Special
             Language.Add(prefix + "SPECIAL_SHIELD_NAME", "Defiant Dance");
             Language.Add(prefix + "SPECIAL_SHIELD_DESCRIPTION", Tokens.StunningPrefix() + $"Form a defensive barrier of blades that makes you {Tokens.UtilityText("invulnerable")}. After {Tokens.UtilityText("3 seconds")}, the blades explode for up to {Tokens.DamageValueText(IreliaStaticValues.shieldDamageCoefficient)}. {Tokens.UtilityText("Press again to explode early")}.");
+
+
+            Language.Add(prefix + "SPECIAL_SHIELDALT_NAME", "Defiant Projection");
+            Language.Add(prefix + "SPECIAL_SHIELDALT_DESCRIPTION", Tokens.agilePrefix + Tokens.StunningPrefix() + $"Form a projection of blades. After {Tokens.UtilityText("3 seconds")}, the blades explode for up to {Tokens.DamageValueText(IreliaStaticValues.shieldAltDamageCoefficient)}. {Tokens.UtilityText("Press again to explode early")}.");
             #endregion
 
             #region Achievements

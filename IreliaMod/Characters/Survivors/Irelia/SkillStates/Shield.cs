@@ -13,53 +13,39 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 {
     public class Shield : BaseSkillState
     {
+        protected float duration = 3f;
 
-        //public override float TimedBaseDuration => 3f;
-        //public override float TimedBaseCastStartPercentTime => 1f;
-        private bool _heldTooLongYaDoofus;
-        private bool _inputDown;
+        protected float slamRadius = 25f;
 
-
-        private float duration = 3f;
-
-        private float slamRadius = 25f;
+        protected float damageCoef = IreliaStaticValues.shieldDamageCoefficient;
 
         private GameObject vfxInstance;  
 
         private Transform slamIndicatorInstance;
 
-        private GameObject blades;
+        //private GameObject blades;
+
+        protected GameObject vfxPrefab = IreliaAssets.shieldEffect;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            vfxInstance = UnityEngine.Object.Instantiate(IreliaAssets.shieldEffect, transform);
+            vfxInstance = UnityEngine.Object.Instantiate(vfxPrefab, transform);
             vfxInstance.transform.position = GetModelChildLocator().FindChild("ShieldPos").position;
 
-            characterBody.AddTimedBuff(RoR2Content.Buffs.HiddenInvincibility, duration);
+            //characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
 
-            PlayCrossfade("FullBody, Override", "Special", "Special.playbackRate", duration, 0.05f);
+            //PlayCrossfade("FullBody, Override", "Special", "Special.playbackRate", duration, 0.05f);
 
-            blades = GetModelChildLocator().FindChild("Blades").gameObject;
+            //blades = GetModelChildLocator().FindChild("Blades").gameObject;
 
-            blades.SetActive(false);
+            //blades.SetActive(false);
 
             Util.PlaySound("Play_SpecialCharge", gameObject);
         }
 
-        //protected override void InitDurationValues()
-        //{
-        //    //duration = TimedBaseDuration / attackSpeedStat;
-        //    duration = TimedBaseDuration;
-        //    this.castStartTime = TimedBaseCastStartPercentTime * duration;
-        //    this.castEndTime = TimedBaseCastEndPercentTime * duration;
-        //}
-
-        //protected override void OnCastEnter()
-        //{
-        //    Fire();
-        //}
-
+        private bool _heldTooLongYaDoofus = true;
+        private bool _inputDown;
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -88,8 +74,7 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
         {
             Util.PlaySound("Play_SpecialProjectilePop", gameObject);
 
-            UnityEngine.Object.Destroy(vfxInstance);
-            vfxInstance = null;
+ 
 
             if (!this.slamIndicatorInstance) this.CreateIndicator();
 
@@ -104,18 +89,14 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             foreach (HurtBox hurtbox in HurtBoxes)
             {
                 GameObject blade = UnityEngine.Object.Instantiate<GameObject>(IreliaAssets.bladeVFX, characterBody.corePosition, Quaternion.identity);
-                //network sync shiitttt!!!!!!!!
-                //NetworkIdentity n = blade.AddComponent<NetworkIdentity>();
-                //spawn network id
                 BladeHoming homing = blade.AddComponent<BladeHoming>();
                 homing.pos = hurtbox.healthComponent.body.corePosition;
-                //homing.pos = hurtbox.transform.position;
                 UnityEngine.Object.Destroy(blade, 0.5f);
 
                 float num = fixedAge / duration;
 
                 DamageInfo damageInfo = new DamageInfo();
-                damageInfo.damage = this.damageStat * (IreliaStaticValues.shieldDamageCoefficient * num);
+                damageInfo.damage = this.damageStat * (damageCoef * num);
                 damageInfo.attacker = base.gameObject;
                 damageInfo.inflictor = base.gameObject;
                 damageInfo.force = Vector3.zero;
@@ -154,25 +135,30 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         public override void OnExit()
         {
+
+            //characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
+
+            //PlayAnimation("FullBody, Override", "BufferEmpty", "", duration);
+
+            //PlayCrossfade("Gesture, Override", "SpecialRecover", "Special.playbackRate", duration, 0.05f);
+
+            //blades.SetActive(true);
+
+
             Fire();
-
-
-            PlayAnimation("FullBody, Override", "BufferEmpty", "", duration);
-
-            PlayCrossfade("Gesture, Override", "SpecialRecover", "Special.playbackRate", duration, 0.05f);
-
-
-           
-
-                
-            blades.SetActive(true);
 
             if (this.slamIndicatorInstance) UnityEngine.Object.Destroy(this.slamIndicatorInstance.gameObject, 0.5f);
 
-            base.OnExit();
+            UnityEngine.Object.Destroy(vfxInstance);
+            vfxInstance = null;
 
+            base.OnExit();
         }
 
-   
+
+        public override InterruptPriority GetMinimumInterruptPriority()
+        {
+            return InterruptPriority.PrioritySkill;
+        }
     }
 }

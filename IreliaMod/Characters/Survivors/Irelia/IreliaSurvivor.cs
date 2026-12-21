@@ -298,6 +298,39 @@ namespace IreliaMod.Survivors.Irelia
             });
 
             Skills.AddUtilitySkills(bodyPrefab, utilitySkillDef1);
+
+            SkillDef utilitySkillDef2 = Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "IreliaBike",
+                skillNameToken = HENRY_PREFIX + "UTILITY_BIKE_NAME",
+                skillDescriptionToken = HENRY_PREFIX + "UTILITY_BIKE_DESCRIPTION",
+                skillIcon = assetBundle.LoadAsset<Sprite>("Utility"),
+                keywordTokens = new string[] { "KEYWORD_STUNNING" },
+
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.Bike)),
+                activationStateMachineName = "Body",
+                interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
+
+                baseRechargeInterval = 10f,
+                baseMaxStock = 1,
+
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+
+                resetCooldownTimerOnUse = false,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = true,
+                beginSkillCooldownOnSkillEnd = false,
+
+                isCombatSkill = true,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = true,
+                forceSprintDuringState = false,
+            });
+
+            Skills.AddUtilitySkills(bodyPrefab, utilitySkillDef2);
         }
 
         private void AddSpecialSkills()
@@ -313,10 +346,10 @@ namespace IreliaMod.Survivors.Irelia
                 keywordTokens = new string[] { "KEYWORD_STUNNING" },
 
                 //activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Mage.Weapon.ChargeIcebomb)),
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.Shield)),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ShieldDefault)),
                 //setting this to the "weapon2" EntityStateMachine allows us to cast this skill at the same time primary, which is set to the "weapon" EntityStateMachine
                 activationStateMachineName = "Body",
-                interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
+                interruptPriority = EntityStates.InterruptPriority.Skill,
 
                 baseRechargeInterval = 15f,
                 baseMaxStock = 1,
@@ -338,6 +371,41 @@ namespace IreliaMod.Survivors.Irelia
             });
 
             Skills.AddSpecialSkills(bodyPrefab, specialSkillDef1);
+
+            SkillDef specialSkillDef2 = Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "IreliaShieldAlt",
+                skillNameToken = HENRY_PREFIX + "SPECIAL_SHIELDALT_NAME",
+                skillDescriptionToken = HENRY_PREFIX + "SPECIAL_SHIELDALT_DESCRIPTION",
+                skillIcon = assetBundle.LoadAsset<Sprite>("SpecialAlt"),
+                keywordTokens = new string[] { "KEYWORD_AGILE", "KEYWORD_STUNNING"  },
+
+                //activationState = new EntityStates.SerializableEntityStateType(typeof(EntityStates.Mage.Weapon.ChargeIcebomb)),
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.ShieldAlt)),
+                //setting this to the "weapon2" EntityStateMachine allows us to cast this skill at the same time primary, which is set to the "weapon" EntityStateMachine
+                activationStateMachineName = "Weapon2",
+                interruptPriority = EntityStates.InterruptPriority.Skill,
+
+                baseRechargeInterval = 15f,
+                baseMaxStock = 1,
+
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+
+                resetCooldownTimerOnUse = false,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = true,
+                beginSkillCooldownOnSkillEnd = true,
+
+                isCombatSkill = true,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = false,
+            });
+
+            Skills.AddSpecialSkills(bodyPrefab, specialSkillDef2);
         }
         #endregion skills
         

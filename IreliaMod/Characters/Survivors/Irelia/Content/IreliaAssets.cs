@@ -155,6 +155,7 @@ namespace IreliaMod.Survivors.Irelia
         public static GameObject edgeProjectilePrefab { get; private set; }
         public static GameObject edgeEffect { get; private set; }
         public static GameObject executionMark { get; private set; }
+        public static GameObject shieldEffectAlt { get; private set; }
 
         private static readonly Dictionary<Skins, string> SkinAssetSuffix = new Dictionary<Skins, string>
         {
@@ -178,6 +179,7 @@ namespace IreliaMod.Survivors.Irelia
 
         private static void CreateEffects()
         {
+            shieldEffectAlt = _assetBundle.LoadAsset<GameObject>("Shield2Alt");
             foreach (Skins skin in Enum.GetValues(typeof(Skins)))
             {
 

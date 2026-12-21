@@ -12,8 +12,11 @@ namespace IreliaMod.Survivors.Irelia
             Modules.Content.AddEntityState(typeof(SkillStates.BeginVanguardsEdge));
             Modules.Content.AddEntityState(typeof(SkillStates.VanguardsEdge));
             Modules.Content.AddEntityState(typeof(SkillStates.Shield));
+            Modules.Content.AddEntityState(typeof(SkillStates.ShieldDefault));
+            Modules.Content.AddEntityState(typeof(SkillStates.ShieldAlt));
             Modules.Content.AddEntityState(typeof(SkillStates.SlashPassive));
             Modules.Content.AddEntityState(typeof(SkillStates.ThrowBomb));
+            Modules.Content.AddEntityState(typeof(SkillStates.Bike));
         }
     }
 }
