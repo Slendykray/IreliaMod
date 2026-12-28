@@ -44,12 +44,23 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             Util.PlaySound("Play_SpecialCharge", gameObject);
         }
 
-        private bool _heldTooLongYaDoofus = true;
-        private bool _inputDown;
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
 
+            Cancel();
+
+            if (isAuthority && fixedAge >= duration)
+            {
+                outer.SetNextStateToMain();
+            }
+        }
+
+        private bool _heldTooLongYaDoofus = true;
+        private bool _inputDown;
+        private void Cancel()
+        {
             if (_heldTooLongYaDoofus && isAuthority && base.inputBank.skill4.justReleased)
             {
                 _heldTooLongYaDoofus = false;
@@ -62,11 +73,6 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             if (isAuthority && inputBank.skill4.justReleased && _inputDown)
             {
                 this.outer.SetNextStateToMain();
-            }
-
-            if (isAuthority && fixedAge >= duration)
-            {
-                outer.SetNextStateToMain();
             }
         }
 

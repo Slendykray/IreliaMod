@@ -222,6 +222,42 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_BikeLoop" ID="{7673E291-6846-4A35-84C6-933B922A8B90}">
+					<ChildrenList>
+						<Action Name="" ID="{4059690E-72C9-4460-B4ED-0846B417A715}" ShortID="836142035">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="BikeLoop" ID="{6201F467-BAE4-4310-9C86-358799799FE0}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_BikeLoop" ID="{9D228F08-94EB-4F4A-9607-9FCAA41F2D89}">
+					<ChildrenList>
+						<Action Name="" ID="{531A7BC6-FCBC-4AFA-8917-495986B5A4C2}" ShortID="432327431">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="BikeLoop" ID="{6201F467-BAE4-4310-9C86-358799799FE0}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_BikeStart" ID="{7DCC61C0-73F7-4637-BDC3-8D58C19C19D8}">
+					<ChildrenList>
+						<Action Name="" ID="{27B21E58-B704-4A6E-B4EC-11DD09F33BDC}" ShortID="952124587">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

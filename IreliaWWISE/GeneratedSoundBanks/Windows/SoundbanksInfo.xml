@@ -34,7 +34,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="3417082243" Type="User" Language="SFX" Hash="{27696A53-CF55-CA1B-C3C9-BF5E4DC2F6BC}">
+		<SoundBank Id="3417082243" Type="User" Language="SFX" Hash="{F9D36678-FC8C-DF9B-E798-34912FF4AE6C}">
 			<ShortName>IreliaBank</ShortName>
 			<Path>IreliaBank.bnk</Path>
 			<Media>
@@ -90,6 +90,10 @@
 					<ShortName>SpecialCharge.wav</ShortName>
 					<CachePath>SFX/SpecialCharge_EDCD4836.wem</CachePath>
 				</File>
+				<File Id="301781643" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>BikeLoop.wav</ShortName>
+					<CachePath>SFX/BikeLoop_EDCD4836.wem</CachePath>
+				</File>
 				<File Id="315400640" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Primary3.wav</ShortName>
 					<CachePath>SFX/Primary3_EDCD4836.wem</CachePath>
@@ -121,6 +125,10 @@
 				<File Id="667776449" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Pickingup Hardlight Aferburner_Guardian.wav</ShortName>
 					<CachePath>SFX/Pickingup Hardlight Aferburner_Guardian_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="694748385" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>BikeStart.wav</ShortName>
+					<CachePath>SFX/BikeStart_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="709750450" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Obliteration_Guardian.wav</ShortName>
@@ -212,6 +220,16 @@
 				</File>
 			</Media>
 			<Events>
+				<Event Id="797552147" Name="Play_BikeLoop">
+					<MediaRefs>
+						<MediaRef Id="301781643"/>
+					</MediaRefs>
+				</Event>
+				<Event Id="806344819" Name="Play_BikeStart">
+					<MediaRefs>
+						<MediaRef Id="694748385"/>
+					</MediaRefs>
+				</Event>
 				<Event Id="1172822028" Name="Play_Death">
 					<SwitchContainers>
 						<SwitchContainer>
@@ -453,6 +471,11 @@
 						<MediaRef Id="26227508"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="4026860625" Name="Stop_BikeLoop">
+					<MediaRefs>
+						<MediaRef Id="301781643"/>
+					</MediaRefs>
+				</Event>
 			</Events>
 			<GameParameters>
 				<GameParameter Id="3252579413" Name="Volume_Irelia_Voice"/>
@@ -468,5 +491,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{8754407D-E6DB-1523-DE50-121DD28105E3}</FileHash>
+	<FileHash>{A3D13B6C-33CB-90E8-9949-4DA48784273C}</FileHash>
 </SoundBanksInfo>

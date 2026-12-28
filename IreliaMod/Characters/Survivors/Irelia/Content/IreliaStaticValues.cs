@@ -18,5 +18,6 @@ namespace IreliaMod.Survivors.Irelia
         public const float edgeDamageCoefficient = 5f;
 
         public const float shurikenDamageCoefficient = 2f;
+        public const float bikeDamageCoefficient = 3.5f;
     }
 }

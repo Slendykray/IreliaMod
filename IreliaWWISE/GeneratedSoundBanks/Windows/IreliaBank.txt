@@ -4,6 +4,8 @@ Event	ID	Name			Wwise Object Path	Notes
 	191890797	Play_TakingBundleofFireworks			\Default Work Unit\Play_TakingBundleofFireworks	
 	345818273	Play_Random_Clear			\Default Work Unit\Play_Random_Clear	
 	777342324	Play_Random_Primary			\Default Work Unit\Play_Random_Primary	
+	797552147	Play_BikeLoop			\Default Work Unit\Play_BikeLoop	
+	806344819	Play_BikeStart			\Default Work Unit\Play_BikeStart	
 	1083893302	Play_TakingCrowbar			\Default Work Unit\Play_TakingCrowbar	
 	1172822028	Play_Death			\Default Work Unit\Play_Death	
 	1345661927	Play_Obliterate			\Default Work Unit\Play_Obliterate	
@@ -17,6 +19,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	3211982643	Play_SpecialProjectilePop			\Default Work Unit\Play_SpecialProjectilePop	
 	3458780708	Play_TakeFrostRelic			\Default Work Unit\Play_TakeFrostRelic	
 	3992142222	Play_Random_Dash			\Default Work Unit\Play_Random_Dash	
+	4026860625	Stop_BikeLoop			\Default Work Unit\Stop_BikeLoop	
 	4060337257	Play_MithrixKill			\Default Work Unit\Play_MithrixKill	
 
 Switch Group	ID	Name			Wwise Object Path	Notes
@@ -44,6 +47,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	255415109	Primary1	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Primary1_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Primary_Switch\Random_Primary\Primary1		9776
 	256846165	Death	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Death_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Voice\Death_Switch\Death		23358
 	266311733	SpecialCharge	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\SpecialCharge_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\SpecialCharge_Switch\SpecialCharge		46672
+	301781643	BikeLoop	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\BikeLoop_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\BikeLoop		174176
 	315400640	Primary3	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Primary3_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Primary_Switch\Random_Primary\Primary3		10207
 	372938331	TakingCeremonialDagger	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\TakingCeremonialDagger_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Voice\TakeItem\TakingCeremonialDagger		30719
 	379277422	UtilityImpact_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\UtilityImpact_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\UtilityImpact_Switch\UtilityImpact_Guardian		66264
@@ -52,6 +56,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	497015466	Clear2_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Clear2_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Voice\Clear_Switch\Random_Clear_Guardian\Clear2_Guardian		24345
 	663448044	Dash1	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Dash1_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Dash_Switch\Random_Dash\Dash1		9930
 	667776449	Pickingup Hardlight Aferburner_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Pickingup Hardlight Aferburner_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Voice\Pickingup Hardlight Aferburner_Guardian		16045
+	694748385	BikeStart	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\BikeStart_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\BikeStart		56604
 	709750450	Obliteration_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Obliteration_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Voice\Obliteration_Guardian		18557
 	714844252	Primary4_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\Primary4_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\Primary_Switch\Random_Primary_Guardian\Primary4_Guardian		27619
 	725121702	IntoUtility_Guardian	C:\Users\Slendykray\Documents\GitHub\IreliaMod\IreliaWWISE\.cache\Windows\SFX\IntoUtility_Guardian_EDCD4836.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX_Mixxer\IntoUtility_Switch\IntoUtility_Guardian		17233

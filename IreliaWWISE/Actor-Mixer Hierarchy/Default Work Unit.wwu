@@ -1841,6 +1841,64 @@
 								</GroupingList>
 							</GroupingInfo>
 						</SwitchContainer>
+						<Sound Name="BikeLoop" ID="{6201F467-BAE4-4310-9C86-358799799FE0}" ShortID="719322055">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>10</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="BikeLoop" ID="{7BF4DC6B-575E-4808-9BE8-74868D2C53AB}">
+									<Language>SFX</Language>
+									<AudioFile>BikeLoop.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="301781643"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="BikeLoop" ID="{7BF4DC6B-575E-4808-9BE8-74868D2C53AB}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}" ShortID="755125331">
+							<PropertyList>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>5</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}">
+									<Language>SFX</Language>
+									<AudioFile>BikeStart.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="694748385"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 					<ObjectLists>
 						<ObjectList Name="RTPC">

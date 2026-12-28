@@ -73,6 +73,9 @@ namespace IreliaMod.Survivors.Irelia
             #region Utility
             Language.Add(prefix + "UTILITY_EDGE_NAME", "Vanguard's Edge");
             Language.Add(prefix + "UTILITY_EDGE_DESCRIPTION", Tokens.StunningPrefix() + $"Fly backwards, then release a diamond-shaped volley of blades for {Tokens.DamageValueText(IreliaStaticValues.edgeDamageCoefficient)}.");
+
+            Language.Add(prefix + "UTILITY_BIKE_NAME", "Bike");
+            Language.Add(prefix + "UTILITY_BIKE_DESCRIPTION", Tokens.StunningPrefix() + $"Fly backwards, then release a diamond-shaped volley of blades for {Tokens.DamageValueText(IreliaStaticValues.edgeDamageCoefficient)}.");
             #endregion
 
             #region Special

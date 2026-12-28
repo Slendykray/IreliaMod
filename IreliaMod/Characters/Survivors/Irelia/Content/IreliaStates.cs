@@ -17,6 +17,8 @@ namespace IreliaMod.Survivors.Irelia
             Modules.Content.AddEntityState(typeof(SkillStates.SlashPassive));
             Modules.Content.AddEntityState(typeof(SkillStates.ThrowBomb));
             Modules.Content.AddEntityState(typeof(SkillStates.Bike));
+            Modules.Content.AddEntityState(typeof(SkillStates.BikeStart));
+            Modules.Content.AddEntityState(typeof(SkillStates.CancelBike));
         }
     }
 }

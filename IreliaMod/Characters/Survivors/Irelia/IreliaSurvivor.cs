@@ -304,7 +304,7 @@ namespace IreliaMod.Survivors.Irelia
                 skillName = "IreliaBike",
                 skillNameToken = HENRY_PREFIX + "UTILITY_BIKE_NAME",
                 skillDescriptionToken = HENRY_PREFIX + "UTILITY_BIKE_DESCRIPTION",
-                skillIcon = assetBundle.LoadAsset<Sprite>("Utility"),
+                skillIcon = assetBundle.LoadAsset<Sprite>("Bike"),
                 keywordTokens = new string[] { "KEYWORD_STUNNING" },
 
                 activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.Bike)),
@@ -322,16 +322,49 @@ namespace IreliaMod.Survivors.Irelia
                 fullRestockOnAssign = true,
                 dontAllowPastMaxStocks = false,
                 mustKeyPress = true,
-                beginSkillCooldownOnSkillEnd = false,
+                beginSkillCooldownOnSkillEnd = true,
 
                 isCombatSkill = true,
                 canceledFromSprinting = false,
-                cancelSprintingOnActivation = true,
-                forceSprintDuringState = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = true,
+            });
+
+            cancelSkillDef = Skills.CreateSkillDef(new SkillDefInfo
+            {
+                skillName = "IreliaCancelUtility",
+                skillNameToken = HENRY_PREFIX + "UTILITY_BIKE_NAME",
+                skillDescriptionToken = HENRY_PREFIX + "UTILITY_BIKE_DESCRIPTION",
+                skillIcon = Addressables.LoadAssetAsync<Sprite>("RoR2/Base/UI/texGenericSkillIcons.png").WaitForCompletion(),
+                //skillIcon = assetBundle.LoadAsset<Sprite>("Bike"),
+                keywordTokens = new string[] { "KEYWORD_STUNNING" },
+
+                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.CancelBike)),
+                activationStateMachineName = "Body",
+                interruptPriority = EntityStates.InterruptPriority.Death,
+
+                baseRechargeInterval = 10f,
+                baseMaxStock = 1,
+
+                rechargeStock = 1,
+                requiredStock = 1,
+                stockToConsume = 1,
+
+                resetCooldownTimerOnUse = false,
+                fullRestockOnAssign = true,
+                dontAllowPastMaxStocks = false,
+                mustKeyPress = true,
+                beginSkillCooldownOnSkillEnd = true,
+
+                isCombatSkill = true,
+                canceledFromSprinting = false,
+                cancelSprintingOnActivation = false,
+                forceSprintDuringState = true,
             });
 
             Skills.AddUtilitySkills(bodyPrefab, utilitySkillDef2);
         }
+        public static SkillDef cancelSkillDef;
 
         private void AddSpecialSkills()
         {
