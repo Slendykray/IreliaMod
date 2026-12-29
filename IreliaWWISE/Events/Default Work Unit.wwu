@@ -252,7 +252,7 @@
 						<Action Name="" ID="{27B21E58-B704-4A6E-B4EC-11DD09F33BDC}" ShortID="952124587">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+									<ObjectRef Name="BikeStart_Switch" ID="{54AD6687-6C1D-4B64-9F55-4EE0B50F142B}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

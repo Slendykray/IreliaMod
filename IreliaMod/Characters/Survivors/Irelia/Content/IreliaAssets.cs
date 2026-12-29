@@ -145,6 +145,7 @@ namespace IreliaMod.Survivors.Irelia
         private static Dictionary<Skins, GameObject> _edgeProjectilePrefabs = new Dictionary<Skins, GameObject>();
         private static Dictionary<Skins, GameObject> _edgeEffects = new Dictionary<Skins, GameObject>();
         private static Dictionary<Skins, GameObject> _executionMarks = new Dictionary<Skins, GameObject>();
+        private static Dictionary<Skins, GameObject> _trailPrefabs = new Dictionary<Skins, GameObject>();
 
         public static GameObject swordSwingEffect { get; private set; }
         public static GameObject swordHitImpactEffect { get; private set; }
@@ -156,6 +157,8 @@ namespace IreliaMod.Survivors.Irelia
         public static GameObject edgeEffect { get; private set; }
         public static GameObject executionMark { get; private set; }
         public static GameObject shieldEffectAlt { get; private set; }
+        public static GameObject trailProjectile { get; private set; }
+        public static GameObject trailPrefab { get; private set; }
 
         private static readonly Dictionary<Skins, string> SkinAssetSuffix = new Dictionary<Skins, string>
         {
@@ -180,8 +183,15 @@ namespace IreliaMod.Survivors.Irelia
         private static void CreateEffects()
         {
             shieldEffectAlt = _assetBundle.LoadAsset<GameObject>("Shield2Alt");
+
+            trailProjectile = _assetBundle.LoadAsset<GameObject>("TrailProjectile");
+            PrefabAPI.RegisterNetworkPrefab(trailProjectile);
+            Content.AddProjectilePrefab(trailProjectile);
+
             foreach (Skins skin in Enum.GetValues(typeof(Skins)))
             {
+                _trailPrefabs[skin] = LoadSkinAsset("TrailPrefab", skin);
+
 
                 //Skins currentSkin = skin;
                 //var executionMark = LoadSkinAsset("ExecutionMark", skin);
@@ -254,6 +264,7 @@ namespace IreliaMod.Survivors.Irelia
             edgeProjectilePrefab = _edgeProjectilePrefabs[skin];
             edgeEffect = _edgeEffects[skin];
             executionMark = _executionMarks[skin];
+            trailPrefab = _trailPrefabs[skin];
 
             if (IreliaConfig.altSfx.Value)
             {

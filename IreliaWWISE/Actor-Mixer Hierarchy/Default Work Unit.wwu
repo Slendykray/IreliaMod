@@ -1845,7 +1845,7 @@
 							<PropertyList>
 								<Property Name="Volume" Type="Real64">
 									<ValueList>
-										<Value>10</Value>
+										<Value>15</Value>
 									</ValueList>
 								</Property>
 							</PropertyList>
@@ -1870,35 +1870,114 @@
 								<ActiveSource Name="BikeLoop" ID="{7BF4DC6B-575E-4808-9BE8-74868D2C53AB}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Sound Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}" ShortID="755125331">
-							<PropertyList>
-								<Property Name="Volume" Type="Real64">
-									<ValueList>
-										<Value>5</Value>
-									</ValueList>
-								</Property>
-							</PropertyList>
+						<SwitchContainer Name="BikeStart_Switch" ID="{54AD6687-6C1D-4B64-9F55-4EE0B50F142B}" ShortID="920734523">
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
 								</Reference>
+								<Reference Name="DefaultSwitchOrState">
+									<ObjectRef Name="Default" ID="{FB4C293D-BD7B-4AB3-B88D-ADEB0F51F0A9}" WorkUnitID="{D2AEDD2E-C251-4205-91EE-1F4A4BFD88E5}"/>
+								</Reference>
 								<Reference Name="OutputBus">
 									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
 								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="IreliaSkin" ID="{D59C4FB4-0226-4A19-A32F-6D8A5884FC71}" WorkUnitID="{D2AEDD2E-C251-4205-91EE-1F4A4BFD88E5}"/>
+								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}">
-									<Language>SFX</Language>
-									<AudioFile>BikeStart.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="694748385"/>
-									</MediaIDList>
-								</AudioFileSource>
+								<Sound Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}" ShortID="755125331">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>5</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}">
+											<Language>SFX</Language>
+											<AudioFile>BikeStart.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="694748385"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+								<Sound Name="BikeStart_Guardian" ID="{771732B6-4EC5-4E65-80EC-D7C7E6EB7857}" ShortID="593702815">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>5</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="BikeStart_Guardian" ID="{D729E12D-9F67-47BC-A369-71990BBB6691}">
+											<Language>SFX</Language>
+											<AudioFile>BikeStart_Guardian.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="240525535"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="BikeStart_Guardian" ID="{D729E12D-9F67-47BC-A369-71990BBB6691}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
 							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="BikeStart" ID="{7A415841-6F13-40F6-9743-8173CA5210B4}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="BikeStart_Guardian" ID="{771732B6-4EC5-4E65-80EC-D7C7E6EB7857}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Guardian" ID="{7D09BE06-6D63-475B-8566-FF86DCADFB6E}"/>
+										<ItemList>
+											<ItemRef Name="BikeStart_Guardian" ID="{771732B6-4EC5-4E65-80EC-D7C7E6EB7857}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Default" ID="{FB4C293D-BD7B-4AB3-B88D-ADEB0F51F0A9}"/>
+										<ItemList>
+											<ItemRef Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
 					</ChildrenList>
 					<ObjectLists>
 						<ObjectList Name="RTPC">

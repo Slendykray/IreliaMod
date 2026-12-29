@@ -1,6 +1,7 @@
 ﻿using EntityStates;
 using EntityStates.Chef;
 using RoR2;
+using RoR2.Projectile;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -29,6 +30,8 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
         private int originalLayer;
 
         private float knockBackForceTemp;
+
+        private GameObject trailInstance;
         public override void OnEnter()
         {
             base.OnEnter();
@@ -56,11 +59,15 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
             blades.SetActive(false);
             bike.SetActive(true);
-            foreach (TrailRenderer trail in bike.GetComponentsInChildren<TrailRenderer>(true))
-            {
-                trail.Clear();
-                trail.emitting = true;
-            }
+
+
+            Transform trailPos = GetModelChildLocator().FindChild("TrailPos").transform;
+            trailInstance = UnityEngine.Object.Instantiate(IreliaAssets.trailPrefab, trailPos.position, Quaternion.identity, trailPos);
+            //foreach (TrailRenderer trail in bike.GetComponentsInChildren<TrailRenderer>(true))
+            //{
+            //    trail.Clear();
+            //    trail.emitting = true;
+            //}
 
             PlayCrossfade("Body", "Bike", "", duration, 0.25f);
             skillLocator.utility.SetSkillOverride(base.characterBody, IreliaSurvivor.cancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
@@ -71,9 +78,12 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             Util.PlaySound("Play_BikeStart", gameObject);
             Util.PlaySound("Play_BikeLoop", gameObject);
         }
-
+  
         public override void FixedUpdate()
         {
+
+            trailStopwatch += GetDeltaTime();
+
 
             if (isAuthority && fixedAge >= duration)
             {
@@ -169,6 +179,10 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         private float attackStopwatch;
         private float damageFrequency = 1f;
+
+
+        private float trailStopwatch;
+        private float trailFrequency = 0.3f;
         private void Attack()
         {
      
@@ -183,7 +197,38 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
                 overlapAttack.ResetIgnoredHealthComponents();
 
+
             }
+
+            this.trailStopwatch += deltaTime;
+            //float num = 1f / damageFrequency / this.attackSpeedStat;
+            float num2 = trailFrequency;
+
+            if (this.trailStopwatch >= num2)
+            {
+                this.trailStopwatch -= num2;
+
+
+                if (isAuthority)
+                {
+                    //Ray aimRay = base.GetAimRay();
+
+                    ProjectileManager.instance.FireProjectile(
+                        IreliaAssets.trailProjectile,
+                        transform.position,
+                        transform.rotation,
+                        gameObject,
+                        characterBody.damage * IreliaStaticValues.trailDamageCoefficient,
+                        0f,
+                        Util.CheckRoll(characterBody.crit, characterBody.master),
+                        damageType: DamageSource.Utility
+                    );
+                }
+
+            }
+
+
+          
 
             overlapAttack.Fire();
 
@@ -192,6 +237,8 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         public override void OnExit()
         {
+            trailInstance.transform.parent = null;
+
             Util.PlaySound("Stop_BikeLoop", gameObject);
 
             blades.SetActive(true);

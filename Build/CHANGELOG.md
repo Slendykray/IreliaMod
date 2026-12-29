@@ -1,3 +1,8 @@
+## 1.4.0
+
+- Added new Utility - Neon Bike!!
+- Added new alt Special
+
 ## 1.3.2
 
 - Added lore

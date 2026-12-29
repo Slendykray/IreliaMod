@@ -62,6 +62,10 @@ namespace IreliaMod.Survivors.Irelia
                 {
                     childName = "Blades",
                 },
+                new CustomRendererInfo
+                {
+                    childName = "BikeModel",
+                }
         };
         
         public override UnlockableDef characterUnlockableDef => IreliaUnlockables.characterUnlockableDef;
@@ -465,7 +469,8 @@ namespace IreliaMod.Survivors.Irelia
             //uncomment this when you have another skin
             defaultSkin.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
                 "meshIrelia",
-                "meshBlade");
+                "meshBlade",
+                "meshBike");
 
             //add new skindef to our list of skindefs. this is what we'll be passing to the SkinController
             skins.Add(defaultSkin);
@@ -485,12 +490,14 @@ namespace IreliaMod.Survivors.Irelia
             ////if you don't want to replace the mesh (for example, you only want to replace the material), pass in null so the order is preserved
             masterySkin.meshReplacements = Modules.Skins.getMeshReplacements(assetBundle, defaultRendererinfos,
                 "meshIreliaGuardian",
+                null,
                 null);
 
             ////masterySkin has a new set of RendererInfos (based on default rendererinfos)
             ////you can simply access the RendererInfos' materials and set them to the new materials for your skin.
             masterySkin.rendererInfos[0].defaultMaterial = assetBundle.LoadMaterial("matIreliaGuardian");
             masterySkin.rendererInfos[1].defaultMaterial = assetBundle.LoadMaterial("matIreliaGuardian");
+            masterySkin.rendererInfos[2].defaultMaterial = assetBundle.LoadMaterial("matIreliaBike_Guardian");
 
             ////here's a barebones example of using gameobjectactivations that could probably be streamlined or rewritten entirely, truthfully, but it works
             //masterySkin.gameObjectActivations = new SkinDef.GameObjectActivation[]
