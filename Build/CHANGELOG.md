@@ -1,7 +1,15 @@
+## 1.4.1
+
+- Added R2API skins as dependancy
+- Made bike speed constant
+- Made bike a bit slower
+- Increased bike trail damage
+
 ## 1.4.0
 
 - Added new Utility - Neon Bike!!
 - Added new alt Special
+- Hopefully fixed some voicelines bugs
 
 ## 1.3.2
 

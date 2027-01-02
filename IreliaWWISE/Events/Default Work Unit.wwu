@@ -258,6 +258,42 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Radio" ID="{7EDDFCE7-B43E-4F78-B7F4-38482603FAA7}">
+					<ChildrenList>
+						<Action Name="" ID="{92134944-EE7D-4064-8AEA-589501F08AD7}" ShortID="762083077">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Song_Switch" ID="{8714A83B-A35A-451D-B104-2E509709D6EB}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+						<Action Name="" ID="{517FC9E1-0E64-4E8D-8663-7105FC4FEF0D}" ShortID="451440557">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="36"/>
+								<Property Name="SeekPercent" Type="Real64" Value="10"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Song_Switch" ID="{8714A83B-A35A-451D-B104-2E509709D6EB}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_Radio" ID="{ECFB85E9-F2C5-4551-B6F1-CE0B56F578A4}">
+					<ChildrenList>
+						<Action Name="" ID="{2B1BFDD1-C729-44C5-8BA7-9B44EA492278}" ShortID="460544197">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Song_Switch" ID="{8714A83B-A35A-451D-B104-2E509709D6EB}" WorkUnitID="{BFFD26E8-39BE-47DF-9DC1-BFFDFA410515}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

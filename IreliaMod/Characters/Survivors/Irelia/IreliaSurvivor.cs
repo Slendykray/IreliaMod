@@ -122,6 +122,7 @@ namespace IreliaMod.Survivors.Irelia
             bodyPrefab.AddComponent<IreliaController>();
             displayPrefab.AddComponent<MenuSound>();
             bodyPrefab.AddComponent<QuoteController>();
+            bodyPrefab.AddComponent<RadioController>();
 
             //bodyPrefab.AddComponent<HuntressTrackerComopnent>();
             //anything else here
@@ -315,7 +316,7 @@ namespace IreliaMod.Survivors.Irelia
                 activationStateMachineName = "Body",
                 interruptPriority = EntityStates.InterruptPriority.PrioritySkill,
 
-                baseRechargeInterval = 10f,
+                baseRechargeInterval = 20f,
                 baseMaxStock = 1,
 
                 rechargeStock = 1,
@@ -536,7 +537,6 @@ namespace IreliaMod.Survivors.Irelia
         private void AddHooks()
         {
             R2API.RecalculateStatsAPI.GetStatCoefficients += RecalculateStatsAPI_GetStatCoefficients;
-
             //On.EntityStates.VagrantNovaItem.BaseVagrantNovaItemState.OnEnter += BaseVagrantNovaItemState_OnEnter;
         }
 
@@ -557,6 +557,8 @@ namespace IreliaMod.Survivors.Irelia
         {
             int num = sender.GetBuffCount(IreliaBuffs.atkSpeedBuff);
             args.attackSpeedMultAdd += num * SlashCombo.buffCoefficient;
+
+         
 
         }
     }

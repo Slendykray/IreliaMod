@@ -9,7 +9,7 @@
 	</RootPaths>
 	<DialogueEvents/>
 	<SoundBanks>
-		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{45FBF221-4897-01DC-0AC9-568D6FCC92EB}">
+		<SoundBank Id="1355168291" Type="User" Language="SFX" Hash="{BD4AB55C-895B-6B6D-1BF0-0D2CA784CE90}">
 			<ShortName>Init</ShortName>
 			<Path>Init.bnk</Path>
 			<Plugins>
@@ -22,6 +22,7 @@
 				<Bus Id="3803692087" Name="Master Audio Bus"/>
 			</Busses>
 			<GameParameters>
+				<GameParameter Id="1679982058" Name="Volume_Irelia_Radio"/>
 				<GameParameter Id="3252579413" Name="Volume_Irelia_Voice"/>
 				<GameParameter Id="3673881719" Name="Volume_SFX"/>
 			</GameParameters>
@@ -34,7 +35,7 @@
 				</SwitchGroup>
 			</SwitchGroups>
 		</SoundBank>
-		<SoundBank Id="3417082243" Type="User" Language="SFX" Hash="{82ECCC3C-7768-A3D7-E336-76C7CB3CF57E}">
+		<SoundBank Id="3417082243" Type="User" Language="SFX" Hash="{F3619621-F45A-7C2F-0407-191720E25EC2}">
 			<ShortName>IreliaBank</ShortName>
 			<Path>IreliaBank.bnk</Path>
 			<Media>
@@ -74,6 +75,10 @@
 					<ShortName>Clear3_Guardian.wav</ShortName>
 					<CachePath>SFX/Clear3_Guardian_EDCD4836.wem</CachePath>
 				</File>
+				<File Id="214383681" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>2Guardian.wav</ShortName>
+					<CachePath>SFX/2Guardian_EDCD4836.wem</CachePath>
+				</File>
 				<File Id="240525535" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>BikeStart_Guardian.wav</ShortName>
 					<CachePath>SFX/BikeStart_Guardian_EDCD4836.wem</CachePath>
@@ -94,13 +99,25 @@
 					<ShortName>SpecialCharge.wav</ShortName>
 					<CachePath>SFX/SpecialCharge_EDCD4836.wem</CachePath>
 				</File>
+				<File Id="290484085" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>6.wav</ShortName>
+					<CachePath>SFX/6_EDCD4836.wem</CachePath>
+				</File>
 				<File Id="301781643" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>BikeLoop.wav</ShortName>
-					<CachePath>SFX/BikeLoop_EDCD4836.wem</CachePath>
+					<CachePath>SFX/BikeLoop_D8A0D580.wem</CachePath>
+				</File>
+				<File Id="311342403" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>5Guardian.wav</ShortName>
+					<CachePath>SFX/5Guardian_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="315400640" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Primary3.wav</ShortName>
 					<CachePath>SFX/Primary3_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="337630806" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>3Guardian.wav</ShortName>
+					<CachePath>SFX/3Guardian_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="372938331" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>TakingCeremonialDagger.wav</ShortName>
@@ -109,6 +126,14 @@
 				<File Id="379277422" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>UtilityImpact_Guardian.wav</ShortName>
 					<CachePath>SFX/UtilityImpact_Guardian_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="400204594" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>2.wav</ShortName>
+					<CachePath>SFX/2_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="427133169" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>4Guardian.wav</ShortName>
+					<CachePath>SFX/4Guardian_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="464664672" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Primary2_Guardian.wav</ShortName>
@@ -121,6 +146,18 @@
 				<File Id="497015466" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Clear2_Guardian.wav</ShortName>
 					<CachePath>SFX/Clear2_Guardian_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="530944822" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>3.wav</ShortName>
+					<CachePath>SFX/3_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="636578184" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>1.wav</ShortName>
+					<CachePath>SFX/1_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="645616368" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>6Guardian.wav</ShortName>
+					<CachePath>SFX/6Guardian_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="663448044" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>Dash1.wav</ShortName>
@@ -178,6 +215,10 @@
 					<ShortName>MithrixKill.wav</ShortName>
 					<CachePath>SFX/MithrixKill_EDCD4836.wem</CachePath>
 				</File>
+				<File Id="851940003" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>4.wav</ShortName>
+					<CachePath>SFX/4_EDCD4836.wem</CachePath>
+				</File>
 				<File Id="884784154" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>MenuSelect_Guardian.wav</ShortName>
 					<CachePath>SFX/MenuSelect_Guardian_EDCD4836.wem</CachePath>
@@ -185,6 +226,14 @@
 				<File Id="891034906" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>IntoUtility.wav</ShortName>
 					<CachePath>SFX/IntoUtility_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="892495815" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>5.wav</ShortName>
+					<CachePath>SFX/5_EDCD4836.wem</CachePath>
+				</File>
+				<File Id="902438327" Language="SFX" Streaming="false" Location="Memory">
+					<ShortName>1Guardian.wav</ShortName>
+					<CachePath>SFX/1Guardian_EDCD4836.wem</CachePath>
 				</File>
 				<File Id="936145382" Language="SFX" Streaming="false" Location="Memory">
 					<ShortName>TakeFrostRelic.wav</ShortName>
@@ -329,6 +378,32 @@
 					<MediaRefs>
 						<MediaRef Id="709750450"/>
 					</MediaRefs>
+				</Event>
+				<Event Id="2953849999" Name="Play_Radio">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="128911350" Id="84881332"/>
+							<MediaRefs>
+								<MediaRef Id="214383681"/>
+								<MediaRef Id="311342403"/>
+								<MediaRef Id="337630806"/>
+								<MediaRef Id="427133169"/>
+								<MediaRef Id="645616368"/>
+								<MediaRef Id="902438327"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="128911350" Id="782826392" Default="true"/>
+							<MediaRefs>
+								<MediaRef Id="290484085"/>
+								<MediaRef Id="400204594"/>
+								<MediaRef Id="530944822"/>
+								<MediaRef Id="636578184"/>
+								<MediaRef Id="851940003"/>
+								<MediaRef Id="892495815"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
 				</Event>
 				<Event Id="345818273" Name="Play_Random_Clear">
 					<SwitchContainers>
@@ -491,8 +566,35 @@
 						<MediaRef Id="301781643"/>
 					</MediaRefs>
 				</Event>
+				<Event Id="151474297" Name="Stop_Radio">
+					<SwitchContainers>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="128911350" Id="84881332"/>
+							<MediaRefs>
+								<MediaRef Id="214383681"/>
+								<MediaRef Id="311342403"/>
+								<MediaRef Id="337630806"/>
+								<MediaRef Id="427133169"/>
+								<MediaRef Id="645616368"/>
+								<MediaRef Id="902438327"/>
+							</MediaRefs>
+						</SwitchContainer>
+						<SwitchContainer>
+							<SwitchValue GroupType="Switch" GroupId="128911350" Id="782826392" Default="true"/>
+							<MediaRefs>
+								<MediaRef Id="290484085"/>
+								<MediaRef Id="400204594"/>
+								<MediaRef Id="530944822"/>
+								<MediaRef Id="636578184"/>
+								<MediaRef Id="851940003"/>
+								<MediaRef Id="892495815"/>
+							</MediaRefs>
+						</SwitchContainer>
+					</SwitchContainers>
+				</Event>
 			</Events>
 			<GameParameters>
+				<GameParameter Id="1679982058" Name="Volume_Irelia_Radio"/>
 				<GameParameter Id="3252579413" Name="Volume_Irelia_Voice"/>
 				<GameParameter Id="3673881719" Name="Volume_SFX"/>
 			</GameParameters>
@@ -506,5 +608,5 @@
 			</SwitchGroups>
 		</SoundBank>
 	</SoundBanks>
-	<FileHash>{9E34FC29-8056-22E6-3FAC-34BD9272C18D}</FileHash>
+	<FileHash>{341F7E73-F633-9298-1D40-8B9240AAC8BC}</FileHash>
 </SoundBanksInfo>

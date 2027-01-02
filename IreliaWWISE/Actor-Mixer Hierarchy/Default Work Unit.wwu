@@ -1843,6 +1843,7 @@
 						</SwitchContainer>
 						<Sound Name="BikeLoop" ID="{6201F467-BAE4-4310-9C86-358799799FE0}" ShortID="719322055">
 							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 								<Property Name="Volume" Type="Real64">
 									<ValueList>
 										<Value>15</Value>
@@ -1973,6 +1974,437 @@
 										<SwitchRef Name="Default" ID="{FB4C293D-BD7B-4AB3-B88D-ADEB0F51F0A9}"/>
 										<ItemList>
 											<ItemRef Name="BikeStart" ID="{0142F191-0A8A-438C-9157-3C73DF878A77}"/>
+										</ItemList>
+									</Grouping>
+								</GroupingList>
+							</GroupingInfo>
+						</SwitchContainer>
+						<SwitchContainer Name="Song_Switch" ID="{8714A83B-A35A-451D-B104-2E509709D6EB}" ShortID="966599370">
+							<PropertyList>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="OverridePositioning" Type="bool" Value="True"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>5</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Attenuation">
+									<ObjectRef Name="Radio" ID="{EA05CA3C-12B3-4714-9A84-47D6D87626C9}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+								</Reference>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+								</Reference>
+								<Reference Name="DefaultSwitchOrState">
+									<ObjectRef Name="Default" ID="{FB4C293D-BD7B-4AB3-B88D-ADEB0F51F0A9}" WorkUnitID="{D2AEDD2E-C251-4205-91EE-1F4A4BFD88E5}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+								</Reference>
+								<Reference Name="SwitchGroupOrStateGroup">
+									<ObjectRef Name="IreliaSkin" ID="{D59C4FB4-0226-4A19-A32F-6D8A5884FC71}" WorkUnitID="{D2AEDD2E-C251-4205-91EE-1F4A4BFD88E5}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<RandomSequenceContainer Name="Random_Song_Guardian" ID="{7F62C91F-A76A-4EB2-AB34-94266F492732}" ShortID="672801614">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="4Guardian" ID="{AC584B72-7E44-4124-A64B-33DFAE347604}" ShortID="296745818">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="4Guardian" ID="{8A5A20E9-24EE-495C-ACC6-3C6CCCB91A6D}">
+													<Language>SFX</Language>
+													<AudioFile>4Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="427133169"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="4Guardian" ID="{8A5A20E9-24EE-495C-ACC6-3C6CCCB91A6D}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="3Guardian" ID="{E0211ECF-043D-4D97-AFFD-7BD4D17F014C}" ShortID="694119318">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="3Guardian" ID="{0D755A1E-A842-43C3-B3A0-0CB1798185AA}">
+													<Language>SFX</Language>
+													<AudioFile>3Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="337630806"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="3Guardian" ID="{0D755A1E-A842-43C3-B3A0-0CB1798185AA}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="2Guardian" ID="{838516F3-796E-4024-BC80-92E63A034671}" ShortID="305185044">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2Guardian" ID="{0FC10461-650C-4D82-8864-D6C98007EEF0}">
+													<Language>SFX</Language>
+													<AudioFile>2Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="214383681"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2Guardian" ID="{0FC10461-650C-4D82-8864-D6C98007EEF0}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="1Guardian" ID="{4594101F-3DF3-4C1D-858B-3767BDF9431E}" ShortID="318930609">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="1Guardian" ID="{0E469059-EEF9-435B-A0BA-734A6932A08B}">
+													<Language>SFX</Language>
+													<AudioFile>1Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="902438327"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="1Guardian" ID="{0E469059-EEF9-435B-A0BA-734A6932A08B}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="6Guardian" ID="{41FB8588-94B9-4E30-A7E1-A0C3C8B0EE7C}" ShortID="474765560">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="6Guardian" ID="{AA5D4064-253F-48F6-9AD5-E7A235C5CC9E}">
+													<Language>SFX</Language>
+													<AudioFile>6Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="645616368"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="6Guardian" ID="{AA5D4064-253F-48F6-9AD5-E7A235C5CC9E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="5Guardian" ID="{BAF3C66D-5EF4-4540-9A88-29827535CD64}" ShortID="84994098">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="5Guardian" ID="{44CA9E7B-BC49-4092-ABD0-F53DD31AE4B4}">
+													<Language>SFX</Language>
+													<AudioFile>5Guardian.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="311342403"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="5Guardian" ID="{44CA9E7B-BC49-4092-ABD0-F53DD31AE4B4}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Random_Song_Base" ID="{35C940E3-DB67-4226-9F56-3BBCC7DCAB84}" ShortID="191138262">
+									<PropertyList>
+										<Property Name="3DSpatialization" Type="int16" Value="1"/>
+										<Property Name="NormalOrShuffle" Type="int16" Value="0"/>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Attenuation">
+											<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+										</Reference>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="1" ID="{C9199570-C254-40B0-9600-5642DBF8FFD9}" ShortID="840014115">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="1" ID="{74C000E2-2C2F-46DB-9D02-224A14306E2D}">
+													<Language>SFX</Language>
+													<AudioFile>1.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="636578184"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="1" ID="{74C000E2-2C2F-46DB-9D02-224A14306E2D}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="5" ID="{256A6A18-B934-47DE-BDDA-EE4A032A5382}" ShortID="692216779">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="5" ID="{55CD1192-C45A-4017-AFEB-EB40F279C59E}">
+													<Language>SFX</Language>
+													<AudioFile>5.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="892495815"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="5" ID="{55CD1192-C45A-4017-AFEB-EB40F279C59E}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="3" ID="{36DA89F8-AF89-473D-AB39-B8A5D216578C}" ShortID="940406345">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="3" ID="{21133B10-55D4-4D0A-9917-8A276A5C76CC}">
+													<Language>SFX</Language>
+													<AudioFile>3.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="530944822"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="3" ID="{21133B10-55D4-4D0A-9917-8A276A5C76CC}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="6" ID="{ED48F4AF-A04D-4D48-9F9A-1F80D1710CE5}" ShortID="718464892">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="6" ID="{9347B5BA-2DF4-44F5-90B5-E5418582D808}">
+													<Language>SFX</Language>
+													<AudioFile>6.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="290484085"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="6" ID="{9347B5BA-2DF4-44F5-90B5-E5418582D808}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="4" ID="{DEB016A7-2251-4ECD-AF34-4C80CFE13E7A}" ShortID="55551849">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="4" ID="{E8A0296E-5E2B-4A59-908B-3D5587473333}">
+													<Language>SFX</Language>
+													<AudioFile>4.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="851940003"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="4" ID="{E8A0296E-5E2B-4A59-908B-3D5587473333}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="2" ID="{3480986E-1FB2-4A95-8B10-08D4BDE53320}" ShortID="818353053">
+											<PropertyList>
+												<Property Name="3DSpatialization" Type="int16" Value="1"/>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Attenuation">
+													<ObjectRef Name="cool" ID="{A7DCCB71-435A-4C18-B346-2CEAEF10B906}" WorkUnitID="{539F01BB-D755-486B-9322-531204E755F9}"/>
+												</Reference>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{90872959-1A3C-435C-8245-7C5FF8133CE2}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{CEFFF5D0-75A3-4580-8AC3-D0449AF2A90C}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="2" ID="{A6A51A79-4A91-4474-9D54-20720DD43396}">
+													<Language>SFX</Language>
+													<AudioFile>2.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="400204594"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="2" ID="{A6A51A79-4A91-4474-9D54-20720DD43396}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{2DF0BE36-581E-4673-AF67-7DB2BD9401FE}" ShortID="12499665">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="Volume_Irelia_Radio" ID="{E6DABD7F-CC47-4CAB-998B-1CDB3081AED0}" WorkUnitID="{4421FBAA-1E14-4467-83D4-560AA22BAEDA}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{5B31A509-AA72-4A2A-821F-1BD50AF0A076}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<GroupingInfo>
+								<GroupingBehaviorList>
+									<GroupingBehavior>
+										<ItemRef Name="Random_Song_Guardian" ID="{7F62C91F-A76A-4EB2-AB34-94266F492732}"/>
+									</GroupingBehavior>
+									<GroupingBehavior>
+										<ItemRef Name="Random_Song_Base" ID="{35C940E3-DB67-4226-9F56-3BBCC7DCAB84}"/>
+									</GroupingBehavior>
+								</GroupingBehaviorList>
+								<GroupingList>
+									<Grouping>
+										<SwitchRef Name="Guardian" ID="{7D09BE06-6D63-475B-8566-FF86DCADFB6E}"/>
+										<ItemList>
+											<ItemRef Name="Random_Song_Guardian" ID="{7F62C91F-A76A-4EB2-AB34-94266F492732}"/>
+										</ItemList>
+									</Grouping>
+									<Grouping>
+										<SwitchRef Name="Default" ID="{FB4C293D-BD7B-4AB3-B88D-ADEB0F51F0A9}"/>
+										<ItemList>
+											<ItemRef Name="Random_Song_Base" ID="{35C940E3-DB67-4226-9F56-3BBCC7DCAB84}"/>
 										</ItemList>
 									</Grouping>
 								</GroupingList>

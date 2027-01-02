@@ -5,19 +5,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace IreliaMod.Survivors.Irelia.Components
 {
     public class QuoteController : MonoBehaviour
     {
-        private bool quotePlayed;
-        private uint activeKillQuotePlayID;
-        private uint activePlayID;
-        private uint activeTeleportQuotePlayID;
-        private uint activeWalkQuotePlayID;
-        private bool killQuotePlayed;
-        private bool teleportQuotePlayed;
-
         private bool startPlayed;
 
         private bool obliteratePlayed;
@@ -34,10 +27,9 @@ namespace IreliaMod.Survivors.Irelia.Components
 
             On.RoR2.GlobalEventManager.OnCharacterDeath += GlobalEventManager_OnCharacterDeath;
 
-            On.EntityStates.SurvivorPod.ReleaseFinished.OnEnter += ReleaseFinished_OnEnter;
-
-
             On.EntityStates.Interactables.MSObelisk.ReadyToEndGame.OnEnter += ReadyToEndGame_OnEnter;
+
+            VehicleSeat.onPassengerExitGlobal += OnPassengerExit;
         }
 
         private void ReadyToEndGame_OnEnter(On.EntityStates.Interactables.MSObelisk.ReadyToEndGame.orig_OnEnter orig, EntityStates.Interactables.MSObelisk.ReadyToEndGame self)
@@ -53,43 +45,49 @@ namespace IreliaMod.Survivors.Irelia.Components
     
         }
 
-    
-
-        private void ReleaseFinished_OnEnter(On.EntityStates.SurvivorPod.ReleaseFinished.orig_OnEnter orig, EntityStates.SurvivorPod.ReleaseFinished self)
+        private void OnPassengerExit(VehicleSeat seat, GameObject passenger)
         {
-            orig(self);
+            if (startPlayed || passenger != gameObject || !seat.GetComponent<SurvivorPodController>()) return;
 
-            if (!startPlayed)
-            {
-                startPlayed = true;
-                Util.PlaySound("Play_FirstLevelStart", base.gameObject);
-            }
+            startPlayed = true;
+            Util.PlaySound("Play_FirstLevelStart", gameObject);
         }
 
         private void GlobalEventManager_OnCharacterDeath(On.RoR2.GlobalEventManager.orig_OnCharacterDeath orig, GlobalEventManager self, DamageReport damageReport)
         {
             orig(self, damageReport);
 
-            if (damageReport.victim.body == characterBody)
+
+            if (!NetworkServer.active) return;
+
+            CharacterBody victim = damageReport.victimBody;
+            if (!victim) return;
+
+            if (victim == characterBody)
             {
                 Util.PlaySound("Play_Death", base.gameObject);
             }      
 
-            if (damageReport.victim.body.bodyIndex == RoR2.BodyCatalog.FindBodyIndex("BrotherHurtBody"))
+            if (victim.bodyIndex == RoR2.BodyCatalog.FindBodyIndex("BrotherHurtBody"))
             {
                 Util.PlaySound("Play_MithrixKill", base.gameObject);
             }
 
 
-            if (damageReport.victim.body.bodyIndex == RoR2.BodyCatalog.FindBodyIndex("MiniVoidRaidCrabBodyPhase3"))
+            if (victim.bodyIndex == RoR2.BodyCatalog.FindBodyIndex("MiniVoidRaidCrabBodyPhase3"))
             {
                 Util.PlaySound("Play_VoidlingKill", base.gameObject);
             }
         }
 
         private void Inventory_UpdateEffectiveItemStacks(On.RoR2.Inventory.orig_UpdateEffectiveItemStacks orig, Inventory self, ItemIndex itemIndex)
-        {       
+        {
+            int oldCount = self.GetItemCountEffective(itemIndex);
+
             orig(self, itemIndex);
+
+            if (self.GetItemCountEffective(itemIndex) <= oldCount)
+                return;
 
             CharacterMaster master = self.GetComponent<CharacterMaster>();
 
@@ -137,31 +135,20 @@ namespace IreliaMod.Survivors.Irelia.Components
 
         private void TeleporterInteraction_onTeleporterFinishGlobal(TeleporterInteraction obj)
         {
-            this.activeTeleportQuotePlayID = Util.PlaySound("Play_Random_Clear", base.gameObject);
+            Util.PlaySound("Play_Random_Clear", base.gameObject);
         }
 
         private void OnDestroy()
         {
-            //if (this.activePlayID != 0) AkSoundEngine.StopPlayingID(this.activePlayID);
-            //if (this.activeKillQuotePlayID != 0) AkSoundEngine.StopPlayingID(this.activeKillQuotePlayID);
-            //if (this.activeTeleportQuotePlayID != 0) AkSoundEngine.StopPlayingID(this.activeTeleportQuotePlayID);
-            //if (this.activeWalkQuotePlayID != 0) AkSoundEngine.StopPlayingID(this.activeWalkQuotePlayID);
             TeleporterInteraction.onTeleporterFinishGlobal -= TeleporterInteraction_onTeleporterFinishGlobal;
 
             On.RoR2.Inventory.UpdateEffectiveItemStacks -= Inventory_UpdateEffectiveItemStacks;
 
             On.RoR2.GlobalEventManager.OnCharacterDeath -= GlobalEventManager_OnCharacterDeath;
-
-            On.EntityStates.SurvivorPod.ReleaseFinished.OnEnter -= ReleaseFinished_OnEnter;
-
-
+ 
             On.EntityStates.Interactables.MSObelisk.ReadyToEndGame.OnEnter -= ReadyToEndGame_OnEnter;
 
-
-            //On.RoR2.Inventory.GiveItem_ItemIndex_int -= Inventory_GiveItem_ItemIndex_int;
-            //BossGroup.onBossGroupStartServer -= BossGroup_onBossGroupStartServer;
-            //BossGroup.onBossGroupDefeatedServer -= BossGroup_onBossGroupDefeatedServer;
-            //Run.onRunAmbientLevelUp -= Run_onRunAmbientLevelUp;
+            VehicleSeat.onPassengerExitGlobal -= OnPassengerExit;
         }
     }
 }

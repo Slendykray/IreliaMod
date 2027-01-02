@@ -85,6 +85,7 @@ namespace IreliaMod
             {
                 SetVolume();
                 IreliaConfig.voiceVolume.SettingChanged += (obj, args) => SetVolume();
+                IreliaConfig.radioVolume.SettingChanged += (obj, args) => SetVolume();
             }
 
             return res;
@@ -93,6 +94,7 @@ namespace IreliaMod
         public static void SetVolume()
         {
             AkSoundEngine.SetRTPCValue("Volume_Irelia_Voice", IreliaConfig.voiceVolume.Value);
+            AkSoundEngine.SetRTPCValue("Volume_Irelia_Radio", IreliaConfig.radioVolume.Value);
         }
     }
 }

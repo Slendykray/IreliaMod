@@ -9,6 +9,7 @@
 					</PropertyList>
 				</GameParameter>
 				<GameParameter Name="Volume_Irelia_Voice" ID="{78E56EDB-8876-4A92-B9BF-1A2534C60A5D}"/>
+				<GameParameter Name="Volume_Irelia_Radio" ID="{E6DABD7F-CC47-4CAB-998B-1CDB3081AED0}"/>
 			</ChildrenList>
 		</WorkUnit>
 	</GameParameters>

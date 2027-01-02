@@ -1,5 +1,6 @@
 ﻿using EntityStates;
 using EntityStates.Chef;
+using IreliaMod.Survivors.Irelia.Components;
 using RoR2;
 using RoR2.Projectile;
 using System;
@@ -20,7 +21,13 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         private Vector3 idealDirection;
         private float turnSpeed = 3f;
+        private float defaultTurnSpeed = 3f;
+        private float driftTurnSpeed = 6f;
+
         private float speed = 4f;
+        private float defaultSpeed = 4f;
+        private float driftSpeed = 2f;
+
         private float proc = 1f;
         private OverlapAttack overlapAttack;
 
@@ -29,12 +36,15 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         private int originalLayer;
 
-        private float knockBackForceTemp;
-
         private GameObject trailInstance;
+
+        private RadioController radio;
         public override void OnEnter()
         {
             base.OnEnter();
+
+            radio = GetComponent<RadioController>();
+            radio.PlayRadio();
 
             this.originalLayer = base.gameObject.layer;
             //Vector2 vector = Util.Vector3XZToVector2XY(base.inputBank.aimDirection);
@@ -73,10 +83,13 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             skillLocator.utility.SetSkillOverride(base.characterBody, IreliaSurvivor.cancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
 
             characterBody.isSprinting = true;
+            characterBody.moveSpeed = 10f;
             //PlayCrossfade("FullBody, Override", "Bike", "Special.playbackRate", duration, 0.25f);
 
             Util.PlaySound("Play_BikeStart", gameObject);
             Util.PlaySound("Play_BikeLoop", gameObject);
+
+            //characterMotor.gravityMultiplier = 1.5f;
         }
   
         public override void FixedUpdate()
@@ -85,16 +98,18 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             trailStopwatch += GetDeltaTime();
 
 
-            if (isAuthority && fixedAge >= duration)
-            {
-                outer.SetNextStateToMain();
-            }
+            //if (isAuthority && fixedAge >= duration)
+            //{
+            //    outer.SetNextStateToMain();
+            //}
 
             dashing = fixedAge <= dashDuration;
 
             if (dashing)
             {
-                base.characterMotor.rootMotion += idealDirection * (this.moveSpeedStat * dashSpeed * base.GetDeltaTime());
+                //base.characterMotor.rootMotion += idealDirection * (10.15f * dashSpeed * base.GetDeltaTime());
+                base.characterMotor.rootMotion += idealDirection * (characterBody.moveSpeed * dashSpeed * base.GetDeltaTime());
+                //base.characterMotor.rootMotion += idealDirection * (this.moveSpeedStat * dashSpeed * base.GetDeltaTime());
                 characterDirection.forward = idealDirection;
             }
         
@@ -104,16 +119,6 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             base.gameObject.layer = LayerIndex.GetAppropriateFakeLayerForTeam(base.teamComponent.teamIndex).intVal;
             base.characterMotor.Motor.RebuildCollidableLayers();
 
-            //if (base.isAuthority)
-            //{
-            //    //base.characterMotor.Motor.SetDepenetrationProtection(1f);
-            //    //base.characterMotor.onHitGroundAuthority += this.CharacterMotor_onHitGroundAuthority;
-            //    Vector2 vector = Util.Vector3XZToVector2XY(base.inputBank.aimDirection);
-            //    base.characterDirection.moveVector = new Vector3(vector.x, 0f, vector.y).normalized;
-            //}
-
-            //Cancel();
-
             UpdateDirection();
 
             characterBody.isSprinting = true;
@@ -121,29 +126,58 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             Vector3 forward = base.characterDirection.forward;
             base.characterMotor.moveDirection = forward * speed;
 
+            //characterMotor.rootMotion += forward * (8f * speed * base.GetDeltaTime());
+
+
             Attack();
+
 
             base.FixedUpdate();
         }
 
-        private bool _heldTooLongYaDoofus = true;
-        private bool _inputDown;
-        private void Cancel()
+        public override void Update()
         {
-            if (_heldTooLongYaDoofus && isAuthority && base.inputBank.skill3.justReleased)
-            {
-                _heldTooLongYaDoofus = false;
-            }
-            if (!_heldTooLongYaDoofus && isAuthority && base.inputBank.skill3.justPressed)
-            {
-                _inputDown = true;
-            }
 
-            if (isAuthority && inputBank.skill3.justReleased && _inputDown)
+
+            characterBody.moveSpeed = 8f;
+
+            UpdateRadio();
+            //Drift();
+
+            base.Update();
+
+        }
+
+        private void UpdateRadio()
+        {
+            if (Input.GetKeyDown(IreliaConfig.radioHotkey.Value.MainKey))
             {
-                this.outer.SetNextStateToMain();
+                IreliaConfig.radio.Value = !IreliaConfig.radio.Value;
+
+                if (IreliaConfig.radio.Value)
+                {
+                    radio.PlayRadio();
+                }
+                else
+                {
+                    radio.StopRadio();
+                }
             }
         }
+
+        //private void Drift()
+        //{
+        //    if (Input.GetKey(IreliaConfig.driftHotkey.Value.MainKey))
+        //    {
+        //        //speed = driftSpeed;
+        //        turnSpeed = driftTurnSpeed;
+        //    }
+        //    else
+        //    {
+        //        speed = defaultSpeed;
+        //        turnSpeed = defaultTurnSpeed;
+        //    }
+        //}
 
         private void UpdateDirection()
         {
@@ -178,7 +212,7 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
         }
 
         private float attackStopwatch;
-        private float damageFrequency = 1f;
+        private float damageFrequency = 2f;
 
 
         private float trailStopwatch;
@@ -235,29 +269,7 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
 
         }
 
-        public override void OnExit()
-        {
-            trailInstance.transform.parent = null;
 
-            Util.PlaySound("Stop_BikeLoop", gameObject);
-
-            blades.SetActive(true);
-            bike.SetActive(false);
-
-            base.gameObject.layer = this.originalLayer;
-            base.characterMotor.Motor.RebuildCollidableLayers();
-
-            //SmallHop(characterMotor, 10f);
-
-            //PlayAnimation("Body", "Run", "", duration);
-            PlayCrossfade("Body", "Jump", "Special.playbackRate", duration, 0.25f);
-            //PlayCrossfade("FullBody, Override", "BufferEmpty", "Special.playbackRate", duration, 0.25f);
-            //PlayAnimation("FullBody, Override", "BufferEmpty", "", duration);
-
-            base.skillLocator.utility.UnsetSkillOverride(base.characterBody, IreliaSurvivor.cancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
-
-            base.OnExit();
-        }
 
         //public override void ProcessJump()
         //{
@@ -293,6 +305,36 @@ namespace IreliaMod.Survivors.Irelia.SkillStates
             base.characterMotor.jumpCount++;
             base.characterBody.TriggerJumpEventGlobally();
             return true;
+        }
+
+
+
+        public override void OnExit()
+        {
+            //characterMotor.gravityMultiplier = 1f;
+            characterBody.MarkAllStatsDirty();
+            radio.StopRadio();
+
+            trailInstance.transform.parent = null;
+
+            Util.PlaySound("Stop_BikeLoop", gameObject);
+
+            blades.SetActive(true);
+            bike.SetActive(false);
+
+            base.gameObject.layer = this.originalLayer;
+            base.characterMotor.Motor.RebuildCollidableLayers();
+
+            //SmallHop(characterMotor, 10f);
+
+            //PlayAnimation("Body", "Run", "", duration);
+            PlayCrossfade("Body", "Jump", "Special.playbackRate", duration, 0.25f);
+            //PlayCrossfade("FullBody, Override", "BufferEmpty", "Special.playbackRate", duration, 0.25f);
+            //PlayAnimation("FullBody, Override", "BufferEmpty", "", duration);
+
+            base.skillLocator.utility.UnsetSkillOverride(base.characterBody, IreliaSurvivor.cancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
+
+            base.OnExit();
         }
 
     }
